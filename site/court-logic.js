@@ -264,5 +264,87 @@
     return Math.max(1, Math.round(Math.hypot(dx, dy)));
   }
 
-  root.CourtLogic = { parsePeriod, parseSlots, resolveLink, getStatus, openWindow, dayTypeOf, isHoliday, dowOf, ymdOf, distanceKm, snapshotServices };
+  // ---- 짧은 표기 ----
+  const shortName = (court) => court.name.replace(/\(.*?\)/g, "").replace(/테니스장/g, "").replace(/\s+/g, " ").trim();
+  function slotLabel(from, to) {
+    if (!/:00$/.test(from) || !/:00$/.test(to)) return from + "~" + to;
+    return Number(from.slice(0, 2)) + "~" + Number(to.slice(0, 2)) + "시";
+  }
+
+  // ---- 다가오는 접수 ----
+  function nextOpenings(courts, now) {
+    const [y, m, d] = split(ymdOf(now));
+    const days = Array.from({ length: 71 }, (_, i) => kst(y, m, d + i)); // 오늘부터 70일 뒤까지의 이용일
+    const groups = new Map();
+    const daily = [];
+    courts.forEach((court) => {
+      if (!court.schedule) return;
+      const item = { court, guess: !court.schedule.confirmed };
+      if (court.schedule.type === "daysBefore") { daily.push(item); return; }
+      let first = null;
+      days.forEach((day) => {
+        const w = openWindow(court.schedule, ymdOf(day));
+        if (!w || w.open <= now || w.open > day) return; // 이용일 0시보다 늦은 접수 시작은 잘못 계산된 값
+        if (!first || w.open < first) first = w.open;
+      });
+      if (!first) return;
+      const key = first.getTime();
+      if (!groups.has(key)) groups.set(key, { at: first, items: [] });
+      groups.get(key).items.push(item);
+    });
+    return { upcoming: [...groups.values()].sort((a, b) => a.at - b.at), daily };
+  }
+
+  // ---- 빈자리 찾기 (data는 /api/slots 응답) ----
+  function dateFits(query, ymd) {
+    if (query.dateMode === "date") return ymd === query.date;
+    if (query.dateMode === "dow") return query.dows.includes(dowOf(ymd));
+    return dayTypeOf(ymd) === query.dateMode;
+  }
+  function timeFits(query, from, to) {
+    if (query.timeMode === "day") return from < "18:00";
+    if (query.timeMode === "night") return from >= "18:00";
+    if (query.timeMode === "hour") { const t = pad(query.hour) + ":00"; return from <= t && t < to; }
+    return true;
+  }
+  // 실내외·지역·코트를 모두 만족해야 함. 예전에 저장한 조건에는 env와 districts가 없음
+  function courtFits(query, court) {
+    const { env = "all", districts = [], courts } = query;
+    return (env === "all" || court.env === env) && (!districts.length || districts.includes(court.district)) &&
+      (!courts.length || courts.includes(court.id));
+  }
+  function findSlots(data, query, now, state = "open") {
+    const order = new Map(root.COURTS.map((c, i) => [c.id, i]));
+    const fits = new Set(root.COURTS.filter((c) => courtFits(query, c)).map((c) => c.id));
+    const t = new Date(now.getTime() + 9 * 3600000);
+    const nowKey = ymdOf(now) + " " + pad(t.getUTCHours()) + ":" + pad(t.getUTCMinutes());
+    const found = [];
+    data.services.forEach((service) => {
+      if (service.state !== state || !fits.has(service.court)) return;
+      Object.keys(service.free).forEach((date) => {
+        if (!dateFits(query, date)) return;
+        service.free[date].forEach(([from, to, left]) => {
+          if (date + " " + from > nowKey && timeFits(query, from, to)) found.push({ service, date, from, to, left });
+        });
+      });
+    });
+    return found.sort((a, b) => a.date.localeCompare(b.date) || order.get(a.service.court) - order.get(b.service.court) ||
+      a.from.localeCompare(b.from) || a.service.unit.localeCompare(b.service.unit, "ko", { numeric: true }));
+  }
+  function queryText(query) {
+    let date = query.dateMode === "weekend" ? "주말·공휴일" : "주중";
+    if (query.dateMode === "dow") date = [1, 2, 3, 4, 5, 6, 0].filter((d) => query.dows.includes(d)).map((d) => "일월화수목금토"[d]).join("·");
+    if (query.dateMode === "date") date = formatKst(kst(...split(query.date))).split(" ")[0];
+    const time = { all: "시간 전체", day: "주간", night: "야간", hour: query.hour + "시" }[query.timeMode];
+    const picked = root.COURTS.filter((c) => query.courts.includes(c.id));
+    const areas = (query.districts || []).slice().sort();
+    let place = "코트 전체";
+    if (picked.length) place = shortName(picked[0]) + (picked.length > 1 ? " 외 " + (picked.length - 1) + "곳" : "");
+    else if (areas.length) place = areas.length < 3 ? areas.join("·") : areas[0] + " 외 " + (areas.length - 1) + "개 지역";
+    const env = query.env && query.env !== "all" ? query.env : "";
+    return [date, time, env, place].filter(Boolean).join(" · ");
+  }
+
+  root.CourtLogic = { parsePeriod, parseSlots, resolveLink, getStatus, openWindow, dayTypeOf, isHoliday, dowOf, ymdOf, formatKst, distanceKm, snapshotServices,
+    shortName, slotLabel, nextOpenings, courtFits, findSlots, queryText };
 })(typeof window !== "undefined" ? window : globalThis);

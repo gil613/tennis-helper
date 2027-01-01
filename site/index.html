@@ -34,6 +34,7 @@
           <span style="color:var(--muted);">비 오면 실내코트 우선!</span>
           <a class="text-link" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener noreferrer">기상청 날씨누리 ↗</a>
         </div>
+        <a class="text-link weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">날씨 데이터 Open-Meteo ↗</a>
       </aside>
     </div>
 
@@ -42,7 +43,8 @@
     </div>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="courts" type="button">1. 예약·코트</button>
+      <button class="tab-btn active" data-tab="home" type="button">홈</button>
+      <button class="tab-btn" data-tab="courts" type="button">1. 예약·코트</button>
       <button class="tab-btn" data-tab="schedule" type="button">2. 일정·투표·양도</button>
       <button class="tab-btn" data-tab="matches" type="button">3. 전적·복기</button>
       <button class="tab-btn" data-tab="videos" type="button">4. 영상 드라이브</button>
@@ -51,8 +53,64 @@
       <button class="tab-btn" data-tab="clock" type="button">7. 서버시간</button>
     </nav>
 
+    <!-- 홈 -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="home-bar">
+        <div>
+          <div class="home-clock" id="homeClock">--:--:--</div>
+          <div class="home-sub" id="homeDate"></div>
+        </div>
+        <div class="home-next">
+          <div class="home-left" id="homeNextLeft"></div>
+          <div class="home-sub" id="homeNextInfo"></div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <section class="card">
+          <h2>📅 가까운 클럽 일정</h2>
+          <div id="homeEvents"></div>
+        </section>
+        <section class="card">
+          <h2>⏰ 다가오는 코트 접수</h2>
+          <div id="homeOpenings"></div>
+          <p class="home-help">'추정'은 공고로 확인하지 못한 시각이야.</p>
+        </section>
+      </div>
+    </div>
+
     <!-- TAB 1: 예약·코트 -->
-    <div class="tab-panel active" id="tab-courts">
+    <div class="tab-panel" id="tab-courts">
+      <section class="card finder" id="finder">
+        <h2>🔎 빈자리 찾기</h2>
+        <p class="section-desc">날짜와 시간을 고르면 지금 예약할 수 있는 자리만 모아 줘. 시간을 누르면 예약 페이지가 바로 열려!</p>
+
+        <div id="finderFilter"></div>
+
+        <div class="finder-summary">
+          <strong id="finderCount"></strong>
+          <span id="finderAsOf"></span>
+          <button class="btn-secondary" id="finderRefresh" type="button">새로고침</button>
+          <button class="btn-secondary" id="finderSave" type="button">이 조건으로 알림 추가</button>
+          <span id="finderSaveMsg" role="status"></span>
+        </div>
+        <div class="finder-notice" id="finderNotice" role="status"></div>
+        <div id="finderResults"></div>
+        <details class="finder-fold" id="finderPaused" hidden><summary></summary><div></div></details>
+        <details class="finder-fold" id="finderCheck" hidden><summary></summary><div></div></details>
+        <details class="finder-fold" id="finderNoData" hidden><summary></summary><div></div></details>
+
+        <div class="finder-alerts">
+          <h3>🔔 내 알림 조건</h3>
+          <div id="finderAlertList"></div>
+          <div class="alert-add">
+            <button class="btn-secondary" id="finderAlertAdd" type="button">알림 조건 추가</button>
+            <span class="alert-msg" id="finderAlertMsg" role="status"></span>
+          </div>
+          <p class="home-help">알림은 서버를 연결한 뒤부터 와. 지금은 조건만 이 브라우저에 저장돼.</p>
+        </div>
+      </section>
+
       <div class="rules-grid">
         <div class="rule-card">
           <div class="label">⏰ 시간 1순위</div>

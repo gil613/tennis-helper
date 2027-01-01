@@ -52,7 +52,8 @@ window.MY_LINKS = {
 window.KR_HOLIDAYS = [
   "2026-12-25",
   "2027-01-01", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09",
-  "2027-03-01", "2027-05-05", "2027-05-13", "2027-06-06",
+  "2027-03-01", "2027-05-01", "2027-05-03", "2027-05-05", "2027-05-13", "2027-06-06",
+  "2027-07-17", "2027-07-19",
   "2027-08-15", "2027-08-16", "2027-09-14", "2027-09-15", "2027-09-16",
   "2027-10-03", "2027-10-04", "2027-10-09", "2027-10-11", "2027-12-25", "2027-12-27"
 ];
@@ -157,7 +158,7 @@ window.COURTS = [
   { id: "eungbong", tier: 3, name: "응봉공원 테니스장", district: "성동구", env: "실외", surfaces: ["인조잔디"], lat: 37.557, lng: 127.0218,
     note: "2면 · 매일 오픈 · 평일/주말 페이지 분리", bookingUrl: SEOUL_LIST_URL, seoulMatch: /응봉공원/, schedule: { type: "daysBefore", days: 30, time: "09:00", confirmed: false, source: "매일 오픈 · 이용일 30일 전" } },
   { id: "ttukseom", tier: 3, name: "뚝섬한강공원 테니스장", district: "광진구", env: "실외", surfaces: ["클레이"], lat: 37.529, lng: 127.07,
-    note: "4면", bookingUrl: SEOUL_LIST_URL, seoulMatch: /뚝섬/, schedule: { type: "monthly", monthOffset: 0, day: 1, time: "00:00", confirmed: false, source: "공식 공고 접수기간 기준" } },
+    note: "4면", bookingUrl: SEOUL_LIST_URL, seoulMatch: /뚝섬/, schedule: { type: "monthly", monthOffset: -1, day: "last", time: "20:00", confirmed: false, source: "2027년 1월 공고 접수 시작 기준" } },
   { id: "children-park", tier: 3, name: "어린이대공원 테니스장", district: "광진구", env: "실외", surfaces: ["카펫잔디"], lat: 37.549, lng: 127.0815,
     note: "알려준 대로 실외·카펫잔디 표시 (시설 안내엔 실내 1·실외 2, 인조잔디)", bookingUrl: SEOUL_LIST_URL, seoulMatch: /어린이대공원/,
     schedule: null }

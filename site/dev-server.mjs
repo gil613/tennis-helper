@@ -21,7 +21,7 @@ const FILES = {
   "/seoul-links.js": ["seoul-links.js", "text/javascript"],
   "/court-logic.js": ["court-logic.js", "text/javascript"]
 };
-const APIS = { "/api/seoul-tennis": "./api/seoul-tennis.js", "/api/club": "./api/club.js" };
+const APIS = { "/api/seoul-tennis": "./api/seoul-tennis.js", "/api/club": "./api/club.js", "/api/courts": "./api/courts.js", "/api/slots": "./api/slots.js" };
 
 async function handleApi(req, url) {
   let mod;

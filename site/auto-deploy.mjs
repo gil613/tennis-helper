@@ -8,7 +8,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const FILES = ["index.html", "style.css", "app.js", "courts-data.js", "seoul-links.js", "court-logic.js", "package.json", "api/club.js", "api/seoul-tennis.js"];
+const FILES = ["index.html", "style.css", "app.js", "courts-data.js", "seoul-links.js", "court-logic.js", "package.json", "api/club.js", "api/seoul-tennis.js", "api/_courts.js", "api/courts.js", "api/slots.js"];
 const DONE_FILE = path.join(ROOT, ".vercel", "last-deploy-hash");
 const now = () => new Date().toLocaleTimeString("ko-KR");
 const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
