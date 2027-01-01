@@ -1,0 +1,35 @@
+{
+    "name": "연남's 테니스봇",
+    "short_name": "테니스봇",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F3F7F4",
+    "theme_color": "#144129",
+    "description": "코트 빈자리, 클럽 일정, 전적을 한곳에서 봐.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

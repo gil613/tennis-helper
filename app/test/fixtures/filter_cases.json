@@ -1,0 +1,277 @@
+{
+ "now": "2027-01-01T22:36:02+09:00",
+ "cases": [
+  {
+   "name": "default",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "all",
+    "districts": [],
+    "courts": []
+   },
+   "text": "주말·공휴일 · 시간 전체 · 코트 전체",
+   "slots": 121,
+   "courts": 11,
+   "courtDays": 39,
+   "days": 10,
+   "paused": 345
+  },
+  {
+   "name": "indoor weekend",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "실내",
+    "districts": [],
+    "courts": []
+   },
+   "text": "주말·공휴일 · 시간 전체 · 실내 · 코트 전체",
+   "slots": 6,
+   "courts": 1,
+   "courtDays": 2,
+   "days": 2,
+   "paused": 0
+  },
+  {
+   "name": "outdoor weekend",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "실외",
+    "districts": [],
+    "courts": []
+   },
+   "text": "주말·공휴일 · 시간 전체 · 실외 · 코트 전체",
+   "slots": 115,
+   "courts": 10,
+   "courtDays": 37,
+   "days": 10,
+   "paused": 345
+  },
+  {
+   "name": "one district",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "all",
+    "districts": [
+     "마포구"
+    ],
+    "courts": []
+   },
+   "text": "주말·공휴일 · 시간 전체 · 마포구",
+   "slots": 53,
+   "courts": 3,
+   "courtDays": 16,
+   "days": 9,
+   "paused": 100
+  },
+  {
+   "name": "two districts, night, outdoor",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "night",
+    "hour": 19,
+    "env": "실외",
+    "districts": [
+     "서대문구",
+     "마포구"
+    ],
+    "courts": []
+   },
+   "text": "주말·공휴일 · 야간 · 실외 · 마포구·서대문구",
+   "slots": 31,
+   "courts": 4,
+   "courtDays": 14,
+   "days": 7,
+   "paused": 2
+  },
+  {
+   "name": "weekday night indoor",
+   "query": {
+    "dateMode": "weekday",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "night",
+    "hour": 19,
+    "env": "실내",
+    "districts": [],
+    "courts": []
+   },
+   "text": "주중 · 야간 · 실내 · 코트 전체",
+   "slots": 3,
+   "courts": 1,
+   "courtDays": 2,
+   "days": 2,
+   "paused": 0
+  },
+  {
+   "name": "saturday 19h in Yongsan",
+   "query": {
+    "dateMode": "dow",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "hour",
+    "hour": 19,
+    "env": "all",
+    "districts": [
+     "용산구"
+    ],
+    "courts": []
+   },
+   "text": "토 · 19시 · 용산구",
+   "slots": 0,
+   "courts": 0,
+   "courtDays": 0,
+   "days": 0,
+   "paused": 7
+  },
+  {
+   "name": "one day, Gwangjin, outdoor",
+   "query": {
+    "dateMode": "date",
+    "dows": [
+     6
+    ],
+    "date": "2027-01-10",
+    "timeMode": "all",
+    "hour": 19,
+    "env": "실외",
+    "districts": [
+     "광진구"
+    ],
+    "courts": []
+   },
+   "text": "1/10(일) · 시간 전체 · 실외 · 광진구",
+   "slots": 1,
+   "courts": 1,
+   "courtDays": 1,
+   "days": 1,
+   "paused": 0
+  },
+  {
+   "name": "district without data",
+   "query": {
+    "dateMode": "weekday",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "all",
+    "districts": [
+     "송파구"
+    ],
+    "courts": []
+   },
+   "text": "주중 · 시간 전체 · 송파구",
+   "slots": 0,
+   "courts": 0,
+   "courtDays": 0,
+   "days": 0,
+   "paused": 0
+  },
+  {
+   "name": "saved before this change",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "courts": [
+     "hannam"
+    ]
+   },
+   "text": "주말·공휴일 · 시간 전체 · 한남",
+   "slots": 8,
+   "courts": 1,
+   "courtDays": 3,
+   "days": 3,
+   "paused": 0
+  },
+  {
+   "name": "court inside a district",
+   "query": {
+    "dateMode": "weekend",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "all",
+    "hour": 19,
+    "env": "실외",
+    "districts": [
+     "용산구"
+    ],
+    "courts": [
+     "hannam"
+    ]
+   },
+   "text": "주말·공휴일 · 시간 전체 · 실외 · 한남",
+   "slots": 8,
+   "courts": 1,
+   "courtDays": 3,
+   "days": 3,
+   "paused": 0
+  },
+  {
+   "name": "four districts, 9h",
+   "query": {
+    "dateMode": "weekday",
+    "dows": [
+     6
+    ],
+    "date": null,
+    "timeMode": "hour",
+    "hour": 9,
+    "env": "all",
+    "districts": [
+     "중구",
+     "용산구",
+     "마포구",
+     "구로구"
+    ],
+    "courts": []
+   },
+   "text": "주중 · 9시 · 구로구 외 3개 지역",
+   "slots": 201,
+   "courts": 8,
+   "courtDays": 94,
+   "days": 20,
+   "paused": 0
+  }
+ ]
+}
