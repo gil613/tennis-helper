@@ -226,6 +226,11 @@
     for (const s of ["접수중", "오픈예정", "예약마감", "일시중지"]) if (services.some((x) => x.status === s)) return s;
     return "확인필요";
   }
+  // 서울시 목록에 이 코트의 공고는 있는데 이 날짜에 맞는 것이 없음. 이름의 기간이 실제와 다른 공고가 있어 시간대는 보지 않음
+  function missesDay(court, ymd, live) {
+    const all = liveServices(court, live);
+    return all.length > 0 && !all.some((s) => inPeriod(s, ymd) && s.slots.some((slot) => slotFits(slot, ymd, "all")));
+  }
   function getStatus(court, ymd, link, live, manual, now) {
     const sched = scheduleStatus(court, ymd, now);
     const list = link.services;
@@ -253,7 +258,9 @@
       if (sched) return { ...sched, detail: sched.detail + last };
       return { status: "확인필요", source: "none", detail: "마지막 확인 " + status + " " + formatKst(at) };
     }
-    if (sched) return { ...sched, detail: sched.detail + last };
+    // 공고가 없는 날짜는 정기 일정이 지났어도 접수중이라고 할 수 없음 (예: 일요일 공고가 없는 코트)
+    const unsure = sched && sched.status === "접수중" && missesDay(court, ymd, live);
+    if (sched && !unsure) return { ...sched, detail: sched.detail + last };
     return { status: "확인필요", source: "none", detail: manual ? last.slice(3) : "예약 페이지에서 확인 후 직접 갱신해 줘" };
   }
 
