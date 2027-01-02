@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tennisbot/data/app_state.dart';
 import 'package:tennisbot/data/models.dart';
 import 'package:tennisbot/data/store.dart';
+import 'package:tennisbot/logic/kst.dart';
 import 'package:tennisbot/logic/slots.dart';
 import 'package:tennisbot/screens/court_cards.dart';
 import 'package:tennisbot/ui/theme.dart';
@@ -276,15 +277,6 @@ void main() {
     expect(openings.last, Icons.chevron_right);
     await shot(tester, 'home-full');
 
-    // 추정의 오른쪽 끝과 아이콘 자리가 줄마다 같다.
-    final rights = {
-      for (var i = 0; i < find.byType(Tag).evaluate().length; i++)
-        tester.getRect(find.byType(Tag).at(i)).right,
-    };
-    expect(rights, {360 - 16 - 8 - 24 - 4});
-
-    const guess = '추정은 공고로 확인하지 못한 시각이야.';
-    expect(words(guess), findsOneWidget);
     await tap(tester, find.text('매일'));
     expect(words('매일 접수'), findsOneWidget);
     expect(
@@ -309,6 +301,23 @@ void main() {
     await shot(tester, 'opening');
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
+
+    // 다음 접수 2줄이 추정인 때로 옮긴다.
+    clock = kst(2027, 1, 31, '21:00');
+    state.setFold('test', false);
+    await tester.pumpAndSettle();
+    expect(find.byType(Tag), findsNWidgets(2));
+    await shot(tester, 'home-guess');
+
+    // 추정의 오른쪽 끝과 아이콘 자리가 줄마다 같다.
+    final rights = {
+      for (var i = 0; i < find.byType(Tag).evaluate().length; i++)
+        tester.getRect(find.byType(Tag).at(i)).right,
+    };
+    expect(rights, {360 - 16 - 8 - 24 - 4});
+
+    const guess = '추정은 공고로 확인하지 못한 시각이야.';
+    expect(words(guess), findsOneWidget);
 
     // 추정이 하나도 없으면 설명도 없다.
     state.courts.courts.removeWhere((c) => !(c.schedule?.confirmed ?? true));

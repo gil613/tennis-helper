@@ -20,9 +20,9 @@ void main() {
   final now = kst(2027, 1, 1, '22:36');
   List<Slot> find(SlotQuery q) => findSlots(slots, data, q, now);
 
-  test('접수 시작 계산이 정답 1,869줄과 같다', () {
+  test('접수 시작 계산이 정답 2,047줄과 같다', () {
     final rows = readJson('test/fixtures/openings_expected.json') as List;
-    expect(rows.length, 1869);
+    expect(rows.length, 2047);
     final wrong = <String>[];
     for (final r in rows) {
       final [id, day, want] = r as List;
@@ -104,8 +104,8 @@ void main() {
       '2027-01-10 09:00 hyeonjeo,gajwa',
       '2027-01-10 10:00 jangchung',
     ]);
-    expect(list.take(3).map((o) => o.allGuess), [true, true, false]);
-    expect(dailyCourts(data).length, 5);
+    expect(list.take(3).map((o) => o.allGuess), [false, false, false]);
+    expect(dailyCourts(data).length, 6);
     expect(
       remainLabel(list.first.at.difference(kst(2027, 1, 1, '22:28'))),
       '3일 11시간',

@@ -59,10 +59,10 @@
    "bookingUrl": "https://www.ksponco.or.kr/online/tennis/resrvtn_aplictn.do",
    "schedule": {
     "type": "daysBefore",
-    "days": 7,
+    "days": 6,
     "time": "09:00",
-    "confirmed": false,
-    "source": "블로그 안내 기준"
+    "confirmed": true,
+    "source": "공식 안내 · 이용일 6일 전"
    }
   },
   {
@@ -114,7 +114,7 @@
     "time": "10:00",
     "weekdayWeeks": 2,
     "weekendWeeks": 1,
-    "confirmed": false,
+    "confirmed": true,
     "source": "시립대 운영방침 기준"
    }
   },
@@ -203,7 +203,7 @@
     },
     "time": "09:00",
     "onlyWeekend": true,
-    "confirmed": false,
+    "confirmed": true,
     "source": "서울시민 기준 (서대문구민 00:00)"
    }
   },
@@ -415,7 +415,13 @@
    "lng": 126.979,
    "note": "동작주차공원 · 6면",
    "bookingUrl": "https://yeyak.seoul.go.kr/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T108",
-   "schedule": null
+   "schedule": {
+    "type": "daysBefore",
+    "days": 7,
+    "time": "09:00",
+    "confirmed": true,
+    "source": "공고 기준 · 이용일 7일 전"
+   }
   },
   {
    "id": "gajwa",
@@ -441,7 +447,7 @@
      "day": 10
     },
     "time": "09:00",
-    "confirmed": false,
+    "confirmed": true,
     "source": "서울시민 기준 (서대문구민 00:00)"
    }
   },
@@ -508,7 +514,7 @@
     "monthOffset": -1,
     "day": 25,
     "time": "07:00",
-    "confirmed": false,
+    "confirmed": true,
     "source": "2027년 1월 공고 기준"
    }
   },
@@ -531,7 +537,7 @@
     "monthOffset": -1,
     "day": 20,
     "time": "06:00",
-    "confirmed": false,
+    "confirmed": true,
     "source": "2027년 1월 공고 기준"
    }
   },
@@ -552,7 +558,7 @@
     "type": "daysBefore",
     "days": 30,
     "time": "09:00",
-    "confirmed": false,
+    "confirmed": true,
     "source": "매일 오픈 · 이용일 30일 전"
    }
   },
@@ -574,7 +580,7 @@
     "monthOffset": -1,
     "day": "last",
     "time": "20:00",
-    "confirmed": false,
+    "confirmed": true,
     "source": "2027년 1월 공고 접수 시작 기준"
    }
   },
@@ -591,7 +597,14 @@
    "lng": 127.0815,
    "note": "알려준 대로 실외·카펫잔디 표시 (시설 안내엔 실내 1·실외 2, 인조잔디)",
    "bookingUrl": "https://yeyak.seoul.go.kr/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T108",
-   "schedule": null
+   "schedule": {
+    "type": "monthly",
+    "monthOffset": -1,
+    "day": 26,
+    "time": "10:00",
+    "confirmed": true,
+    "source": "공고 원문 · 매월 26일"
+   }
   }
  ],
  "holidays": [
